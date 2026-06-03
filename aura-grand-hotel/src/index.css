@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: 240 10% 4%;
+  --foreground: 45 20% 90%;
+  --border: 240 5% 15%;
+  --input: 240 5% 15%;
+  --ring: 40 40% 50%;
+  --card: 240 10% 6%;
+  --card-foreground: 45 20% 90%;
+  --popover: 240 10% 6%;
+  --popover-foreground: 45 20% 90%;
+  --primary: 35 60% 50%;
+  --primary-foreground: 240 10% 4%;
+  --secondary: 240 5% 10%;
+  --secondary-foreground: 45 20% 90%;
+  --muted: 240 5% 12%;
+  --muted-foreground: 45 10% 60%;
+  --accent: 35 60% 50%;
+  --accent-foreground: 240 10% 4%;
+  --destructive: 0 50% 40%;
+  --destructive-foreground: 0 0% 100%;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --radius: 0rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
