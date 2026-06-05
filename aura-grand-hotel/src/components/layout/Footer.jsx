@@ -5,7 +5,7 @@ const hotelInfo = {
   tagline: "Where the ocean meets extraordinary",
   address: "Via Positano 1, Ravello, Amalfi Coast, Italy",
   phone: "+39 089 857 000",
-  email: "reservations@auragrandhotel.com",
+  email: "reservations@minadohotel.com",
 };
 
 export function Footer() {

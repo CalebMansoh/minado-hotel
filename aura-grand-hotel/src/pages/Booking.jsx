@@ -1,4 +1,4 @@
-﻿import { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 
@@ -10,7 +10,7 @@ const ROOMS = [
     pricePerNight: 2800,
     capacity: 4,
     size: "320 sqm",
-    description: "The pinnacle of luxury â€” wraparound terrace, private plunge pool.",
+    description: "The pinnacle of luxury — wraparound terrace, private plunge pool.",
     imageUrl: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80",
   },
   {
@@ -100,22 +100,22 @@ export default function Booking() {
   }
 
   async function handleSubmit(e) {
-  e.preventDefault();
-  const errs = validate();
-  if (Object.keys(errs).length > 0) {
-    setErrors(errs);
-    return;
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      return;
+    }
+    setErrors({});
+    setLoading(true);
+
+    // Simulated booking — no backend needed
+    setTimeout(() => {
+      setSuccessId(Math.floor(Math.random() * 9000) + 1000);
+      setLoading(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 1200);
   }
-  setErrors({});
-  setLoading(true);
-````
-  // Simulated booking â€” no backend needed
-  setTimeout(() => {
-    setSuccessId(Math.floor(Math.random() * 9000) + 1000);
-    setLoading(false);``
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, 1200);
-}
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -195,7 +195,7 @@ export default function Booking() {
                 fontSize: 20,
               }}
             >
-              âœ“
+              ✓
             </div>
           </div>
 
@@ -236,7 +236,6 @@ export default function Booking() {
                 textTransform: "uppercase",
                 letterSpacing: "0.2em",
                 color: "hsl(45 10% 60%)",
-                marginBottom: 8,
                 margin: "0 0 8px",
               }}
             >
@@ -331,7 +330,7 @@ export default function Booking() {
                 <option value="">Choose your sanctuary</option>
                 {ROOMS.map((r) => (
                   <option key={r.id} value={r.id}>
-                    {r.name} â€” ${r.pricePerNight} / night
+                    {r.name} — ${r.pricePerNight} / night
                   </option>
                 ))}
               </select>
@@ -389,7 +388,7 @@ export default function Booking() {
                       color: "hsl(45 10% 60%)",
                     }}
                   >
-                    Max {selectedRoom.capacity} Guests â€¢ {selectedRoom.size}
+                    Max {selectedRoom.capacity} Guests • {selectedRoom.size}
                   </p>
                 </div>
               </motion.div>
@@ -638,4 +637,3 @@ export default function Booking() {
     </motion.div>
   );
 }
-
